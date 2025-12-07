@@ -51,7 +51,7 @@ export default function RootLayout() {
       <DBContext.Provider value={realm}>
         <Stack>
           <Stack.Screen name="index" options={{ headerShown: false }} />
-          <Stack.Screen name="write" options={{ headerShown: false }} />
+          <Stack.Screen name="write" options={{ headerTitle: "Write"}} />
         </Stack>
         <StatusBar style="auto" />
       </DBContext.Provider>

@@ -2,6 +2,7 @@ import { createContext, useMemo } from "react";
 import { useColorScheme } from "react-native";
 
 export type Colors = {
+  card: string;
   background: string;
   primary: string;
   text: string;
@@ -10,6 +11,7 @@ export type Colors = {
 };
 
 export const darkColors: Colors = {
+  card: '#1E1E1E',
   background: '#121212',
   primary: '#1E88E5',
   text: '#FFFFFF',
@@ -18,6 +20,7 @@ export const darkColors: Colors = {
 };
 
 export const lightColors: Colors = {
+  card: "#f7f1e3",
   background: '#FFFFFF',
   primary: '#1E88E5',
   text: '#000000',

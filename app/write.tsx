@@ -1,7 +1,8 @@
 import { DBContext } from "@/db-context";
 import { ThemeContext } from "@/theme/colors";
 import { useRouter } from "expo-router";
-import { useContext, useState } from "react";
+import { useSearchParams } from "expo-router/build/hooks";
+import { useContext, useEffect, useState } from "react";
 import { Alert, Pressable, Text, TextInput, View } from "react-native";
 
 const emotion = [ "😊", "😂", "😒", "😍","😶","🤨","😛","🤑","😨","🥺"]
@@ -12,19 +13,45 @@ export default function WriteScreen() {
     const router = useRouter();
     const [text, setText] = useState('');
     const [selectedEmotions, setSelectedEmotions] = useState<string[]>([]);
+    const _searchParams = useSearchParams();
+    const id: string | undefined = (_searchParams as any).id ?? (typeof (_searchParams as any).get === 'function' ? (_searchParams as any).get('id') : undefined);
+
+    useEffect(() => {
+        if (!id) return;
+        try {
+            const rec = db.objects("Feeling").filtered(`id == "${id}"`)[0];
+            if (rec) {
+                console.log(rec);
+                setText(rec.notes ?? '');
+                setSelectedEmotions(rec.emotions ? [...rec.emotions] : []);
+            }
+        } catch (e) {
+            console.warn('Failed to load record for id', id, e);
+        }
+    }, [id]);
 
     function onSave() {
         if(text.length === 0 ) {
             Alert.alert("Please write something before saving.");
             return;
         }
+        console.log("Saving", {id, text, selectedEmotions});
         db.write(() => {
-            db.create("Feeling", {
-                id: new Date().getTime().toString(),
-                text: text,
-                emotions: selectedEmotions,
-                date: new Date(),
-            });
+            if (id) {
+                db.create("Feeling", {
+                    id: id,
+                    notes: text,
+                    emotions: selectedEmotions,
+                    date: new Date(),
+                }, 'modified');
+            } else {
+                db.create("Feeling", {
+                    id: new Date().getTime().toString(),
+                    notes: text,
+                    emotions: selectedEmotions,
+                    date: new Date(),
+                });
+            }
         });
         setText('');
         setSelectedEmotions([]);
