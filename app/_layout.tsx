@@ -9,8 +9,6 @@ import { useEffect, useState } from "react";
 import { useColorScheme } from "react-native";
 import Realm from "realm";
 
-
-
 export default function RootLayout() {
   const colorScheme = useColorScheme();
   const colors = colorScheme === 'dark' ? darkColors : lightColors;
