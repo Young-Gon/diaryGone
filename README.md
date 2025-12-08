@@ -1,4 +1,4 @@
-# Welcome to your Expo app 👋
+# Diary Gone 👋
 
  [`create-expo-app`](https://www.npmjs.com/package/create-expo-app)로 만들어진 [Expo](https://expo.dev) 프로젝트입니다
  Expo Route와 Realm 로컬 디비를 활용하여 간단한 기분을 적을 수 있는 다이어리 앱입니다
